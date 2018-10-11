@@ -1,3 +1,20 @@
+
+* [Assessment APIs](#assessment-apis)
+   * [Assessing a Dataset](#assessing-a-dataset)
+   * [Tracking the progress of Datasets under assessment](#tracking-the-progress-of-datasets-under-assessment)
+* [Dataset APIs](#dataset-apis)
+   * [Get Profiling Data for an Observation](#get-profiling-data-for-an-observation)
+   * [Get latest observations for a particular dataset](#get-latest-observations-for-a-particular-dataset)
+   * [Get all observation dates for a particular dataset](#get-all-observation-dates-for-a-particular-dataset)
+   * [Get quality observations of a particular dataset for a specific date](#get-quality-observations-of-a-particular-dataset-for-a-specific-date)
+* [Ranking APIs](#ranking-apis)
+   * [Perform weighted ranking on existing quality metadata](#perform-weighted-ranking-on-existing-quality-metadata)
+* [Framework Operations APIs](#framework-operations-apis)
+   * [Get all metrics available for assessment](#get-all-metrics-available-for-assessment)
+   * [Get all metrics for the filtering and ranking facet](#get-all-metrics-for-the-filtering-and-ranking-facet)
+* [Comparison APIs](#comparison-apis)
+   * [Compare a number of datasets against a metric](#compare-a-number-of-datasets-against-a-metric)
+   * [Export metadata into DQV format](#export-metadata-into-dqv-format)
 ## Assessment APIs
 
 ### Assessing a Dataset
