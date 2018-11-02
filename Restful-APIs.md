@@ -24,10 +24,11 @@ _API URL:_ `/v4/assessment/compute`
 _Method:_ **POST**  
 _Body Parameters:_
 + `Dataset-Location` - Location of data dump (RDF/XML, TURTLE, NQUAD, NTRIPLES, GZ, etc..), SPARQL endpoint, or HDT file;
-+ `Quality-Report-Requred` - set to true if you want to get a problem report in TURTLE format;
++ `Quality-Report-Required` - set to true if you want to get a problem report in TURTLE format;
 + `Metrics-Configuration` - Metrics that need to be assessed. The input format is **JSON-LD**;
 + `Dataset-PLD` - The HTTP pay-level domain of the dataset being assessed;
-+ `Crawl-Date` - [OPTIONAL] string date in format YYYY-MM-DD if you need to assess a past dataset.
++ `Crawl-Date` - [OPTIONAL] string date in format YYYY-MM-DD if you need to assess a past dataset;
++ `Is-Sparql-Endpoint` - set to true the data you are reading is from a SPARQL endpoint instead of a data dump.
 
 _Input Example_:
 ```
