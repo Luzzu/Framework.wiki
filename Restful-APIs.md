@@ -364,6 +364,8 @@ _Output:_
 |  `javaPackageName`       | String           | The java package name of the metric |
 |  `comment`       | String           | A human-readable description of the metric. This is usually defined in the semantic definition of the metric |
 |  `label`       | String           | A human-readable label of the metric |
+|  `expectedDataType`       | String (URI)           | Returns the expected datatype of the available metric, usually an XSD datatype |
+|  `referTo`       | String (URI)           | Returns the URI for the semantic description of the metric.  |
 
 _Example_:
 ```
@@ -371,114 +373,329 @@ _Example_:
     "@graph": [
         {
             "@id": "_:b0",
-            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.representational.interoperability.ReuseExistingTerms",
-            "comment": "Provides a qualitative measure for detecting the overlap of terms used in a dataset with existing terms.",
-            "label": "Reuse of Existing Terms"
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.consistency.MisusedOwlDatatypeOrObjectProperties",
+            "referTo": "http://purl.org/eis/vocab/dqm#MisusedOwlDatatypeOrObjectPropertiesMetric",
+            "comment": "Detect properties that are defined as a owl:datatypeProperty but is used as objectProperty and properties defined as a owl:object property and used as datatype property The metric is computed as a ratio of misused properties",
+            "label": "Misused Owl Datatype Or Object Properties"
         },
         {
             "@id": "_:b1",
-            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.representational.versatility.DifferentSerialisationFormatsCount",
-            "comment": "Detects if a dataset has more than one serialisation format",
-            "label": "Different Serialisation Formats"
-        },
-        {
-            "@id": "_:b10",
-            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.consistency.OntologyHijacking",
-            "comment": "Detects the redefinition by third parties of external classes/properties such that reasoning over data using those external terms is affected",
-            "label": "Ontology Hijacking"
-        },
-        {
-            "@id": "_:b11",
-            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.consistency.EstimateSimpleEntitiesAsMembersOfDisjointClasses",
-            "comment": "The ratio of entities described as members of disjoint classes (here: classes explicitly known as disjoint) to the total number of entities described in the dataset",
-            "label": "Entities As Members Of Disjoint Classes"
-        },
-        {
-            "@id": "_:b12",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
             "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.consistency.MisplacedClassesOrProperties",
+            "referTo": "http://purl.org/eis/vocab/dqm#MisplacedClassesOrPropertiesMetric",
             "comment": "Find resources that are - defined as a property but also appear on subject or object positions in other triples (except cases like ex:prop rdf:type rdf:Property, ex:prop rds:subPropetyOf) - defined as a class but also appear on predicate position in other triples. The metric is computed as a ratio of misplaced classes and properties",
             "label": "Misplaced Classes Or Properties"
         },
         {
-            "@id": "_:b13",
-            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.consistency.ValidIFPUsage",
-            "comment": "This metric checks if the Inverse Functional Properties (IFP) is used correctly, i.e. if we have S P O and P is set to be an owl:InverseFunctionalProperty, then S is the one and only resource connected to O. If there is a triple S1 P O, then the IFP is not used correctly and thus since S1 will be 'reasoned' to be the same as S.",
-            "label": "Valid IFP Usage"
-        },
-        {
-            "@id": "_:b14",
-            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.representational.interpretability.BlankNodeUsage",
-            "comment": "Provides a measure for the usage of blank nodes in a dataset",
-            "label": "Usage of Blank Nodes"
-        },
-        {
-            "@id": "_:b15",
-            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.contextual.understandability.PresenceOfURIRegEx",
-            "comment": "This metric checks if the dataset has a regular expression defined.",
-            "label": "Presence of a URI Regex in dataset"
-        },
-        {
-            "@id": "_:b16",
-            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.representational.versatility.MultipleLanguageUsage",
-            "comment": "Detects if a dataset has more than one language",
-            "label": "Usage of Multiple Languages"
-        },
-        {
-            "@id": "_:b17",
-            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.representational.conciseness.ShortURIs",
-            "comment": "Detects the use of short URIs (and the avoidance of query parameters), which suggests that information is compactly represented and favors readability",
-            "label": "Short URIs"
-        },
-        {
-            "@id": "_:b18",
-            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.syntacticvalidity.CorrectLanguageTag",
-            "comment": "** TODO **",
-            "label": "Correct Language Tag"
-        },
-        {
-            "@id": "_:b19",
-            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.conciseness.EstimatedExtensionalConciseness",
-            "comment": "Provides a measure of the redundancy of the dataset at the data level, computed as the ratio of the Number of Unique Subjects to the Total Number of Subjects",
-            "label": "Extensional Conciseness (Estimated)"
-        },
-        {
-            "@id": "_:b2",
-            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.contextual.understandability.VocabularyUsageIndication",
-            "comment": "This metric checks the number of valid vocabularies indicated by the voID metadata against the number of different vocabularies used.",
-            "label": "Vocabulary Usage Indication"
-        },
-        {
-            "@id": "_:b20",
-            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.consistency.AdvancedEntitiesAsMembersOfDisjointClasses",
-            "comment": "The ratio of entities described as members of disjoint classes (here: classes explicitly known as disjoint) to the total number of entities described in the dataset",
-            "label": "Advanced Entities As Members Of Disjoint Classes"
-        },
-        {
-            "@id": "_:b21",
-            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.consistency.EstimatedUsageOfIncorrectDomainOrRangeDatatypes",
-            "comment": "This metric tests if a property's domain and range are of the same type as declared in the corresponding schema",
-            "label": "Usage Of Deprecated Classes Or Properties"
-        },
-        {
-            "@id": "_:b22",
+            "@id": "_:b10",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
             "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.syntacticvalidity.CompatibleDatatype",
+            "referTo": "http://purl.org/eis/vocab/dqm#CompatibleDatatype",
             "comment": "** TODO **",
             "label": "Compatible Datatype"
         },
         {
-            "@id": "_:b23",
+            "@id": "_:b11",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.accessibility.interlinking.EstimatedLinkExternalDataProviders",
+            "referTo": "http://purl.org/eis/vocab/dqm#LinksToExternalDataProvidersMetric",
+            "comment": "Measures the degree to which the resource is linked to external data providers, that is, refers to the detection of links that connect the resource to external data provided by another data sources",
+            "label": "Links to External Data Providers (Estimated)"
+        },
+        {
+            "@id": "_:b12",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
             "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.contextual.provenance.BasicProvenanceMetric",
+            "referTo": "http://purl.org/eis/vocab/dqm#BasicProvenanceMetric",
             "comment": "Measures the degree of the basic provenance information, i.e. the creator or publisher, of a datasource",
             "label": "Basic Provenance Metric"
         },
         {
-            "@id": "_:b3",
+            "@id": "_:b13",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.consistency.UsageOfDeprecatedClassesOrProperties",
+            "referTo": "http://purl.org/eis/vocab/dqm#UsageOfDeprecatedClassesOrProperties",
+            "comment": "This metric checks if a dataset makes use of Deprecated Classes as resource types (defined as owl:DeprecatedClass) or Properties (defined as owl:DeprecatedProperty) in a resource property",
+            "label": "Usage Of Deprecated Classes Or Properties"
+        },
+        {
+            "@id": "_:b14",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.accessibility.interlinking.LinkExternalDataProviders",
+            "referTo": "http://purl.org/eis/vocab/dqm#LinksToExternalDataProvidersMetric",
+            "comment": "Measures the degree to which the resource is linked to external data providers, that is, refers to the detection of links that connect the resource to external data provided by another data sources",
+            "label": "Links to External Data Providers"
+        },
+        {
+            "@id": "_:b15",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.consistency.AdvancedEntitiesAsMembersOfDisjointClasses",
+            "referTo": "http://purl.org/eis/vocab/dqm#EntitiesAsMembersOfDisjointClassesMetric",
+            "comment": "The ratio of entities described as members of disjoint classes (here: classes explicitly known as disjoint) to the total number of entities described in the dataset",
+            "label": "Advanced Entities As Members Of Disjoint Classes"
+        },
+        {
+            "@id": "_:b16",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.consistency.ValidIFPUsage",
+            "referTo": "http://purl.org/eis/vocab/dqm#ValidIFPUsageMetric",
+            "comment": "This metric checks if the Inverse Functional Properties (IFP) is used correctly, i.e. if we have S P O and P is set to be an owl:InverseFunctionalProperty, then S is the one and only resource connected to O. If there is a triple S1 P O, then the IFP is not used correctly and thus since S1 will be 'reasoned' to be the same as S.",
+            "label": "Valid IFP Usage"
+        },
+        {
+            "@id": "_:b17",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.conciseness.EstimatedExtensionalConciseness",
+            "referTo": "http://purl.org/eis/vocab/dqm#ExtensionalConcisenessMetric",
+            "comment": "Provides a measure of the redundancy of the dataset at the data level, computed as the ratio of the Number of Unique Subjects to the Total Number of Subjects",
+            "label": "Extensional Conciseness (Estimated)"
+        },
+        {
+            "@id": "_:b18",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#integer",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.representational.versatility.MultipleLanguageUsage",
+            "referTo": "http://purl.org/eis/vocab/dqm#MultipleLanguageUsageMetric",
+            "comment": "Detects if a dataset has more than one language",
+            "label": "Usage of Multiple Languages"
+        },
+        {
+            "@id": "_:b19",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.representational.interpretability.BlankNodeUsage",
+            "referTo": "http://purl.org/eis/vocab/dqm#NoBlankNodeMetric",
+            "comment": "Provides a measure for the usage of blank nodes in a dataset",
+            "label": "Usage of Blank Nodes"
+        },
+        {
+            "@id": "_:b2",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
             "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.contextual.understandability.HumanReadableLabelling",
+            "referTo": "http://purl.org/eis/vocab/dqm#HumanReadableLabellingMetric",
             "comment": "Assesses the percentage of entities having an rdfs:label or rdfs:comment",
             "label": "Human Readable Labelling and Description"
         },
         {
+            "@id": "_:b20",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.representational.conciseness.NoProlixRDF",
+            "referTo": "http://purl.org/eis/vocab/dqm#NoProlixRDFMetric",
+            "comment": "Detects the use of prolix RDF features, i.e reification statements, containers and collections",
+            "label": "No Prolix RDF"
+        },
+        {
+            "@id": "_:b21",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#boolean",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.accessibility.availability.RDFAccessibility",
+            "referTo": "http://purl.org/eis/vocab/dqm#RDFAvailabilityMetric",
+            "comment": "Upon request of an RDF dump, checks whether it is provided as result",
+            "label": "RDF Accessibility"
+        },
+        {
+            "@id": "_:b22",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.contextual.understandability.PresenceOfURIRegEx",
+            "referTo": "http://purl.org/eis/vocab/dqm#PresenceOfURIRegEx",
+            "comment": "This metric checks if the dataset has a regular expression defined.",
+            "label": "Presence of a URI Regex in dataset"
+        },
+        {
+            "@id": "_:b23",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.contextual.provenance.ExtendedProvenanceMetric",
+            "referTo": "http://purl.org/eis/vocab/dqm#ExtendedProvenanceMetric",
+            "comment": "Measures the degree of the available provenance information (Agent and Datasource for Entities and Activities) that is available in a dataset for a consumer to get to know the origin of the datasource using the standard W3C Prov-O",
+            "label": "Extended Provenance Metric"
+        },
+        {
+            "@id": "_:b24",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#boolean",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.accessibility.licensing.HumanReadableLicense",
+            "referTo": "http://purl.org/eis/vocab/dqm#HumanReadableLicenseMetric",
+            "comment": "Verifies whether a human-readable text, stating the licensing model attributed to the resource, has been provided as part of the dataset",
+            "label": "Human-readable License"
+        },
+        {
+            "@id": "_:b25",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.accessibility.availability.MisreportedContentType",
+            "referTo": "http://purl.org/eis/vocab/dqm#MisreportedContentTypesMetric",
+            "comment": "Checks whether the content is suitable for consumption and if such content should be accessed",
+            "label": "Misreported Content Types"
+        },
+        {
+            "@id": "_:b26",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.accessibility.availability.EstimatedDereferenceabilityByTld",
+            "referTo": "http://purl.org/eis/vocab/dqm#DereferenceabilityMetric",
+            "comment": "Determines whether requesting a resource, identified by a URI, results in an error code being returned (e.g. 4xx: client error or 5xx: server error), or in a broken link",
+            "label": "Dereferenceability (Estimated using TLDs)"
+        },
+        {
+            "@id": "_:b27",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.consistency.EstimateSimpleEntitiesAsMembersOfDisjointClasses",
+            "referTo": "http://purl.org/eis/vocab/dqm#EntitiesAsMembersOfDisjointClassesMetric",
+            "comment": "The ratio of entities described as members of disjoint classes (here: classes explicitly known as disjoint) to the total number of entities described in the dataset",
+            "label": "Entities As Members Of Disjoint Classes"
+        },
+        {
+            "@id": "_:b28",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#boolean",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.accessibility.availability.SPARQLAccessibility",
+            "referTo": "http://purl.org/eis/vocab/dqm#EndPointAvailabilityMetric",
+            "comment": "Checks whether the server (endpoint) is reachable and responds to a SPARQL query",
+            "label": "SPARQL Accessibility"
+        },
+        {
+            "@id": "_:b29",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.contextual.understandability.VocabularyUsageIndication",
+            "referTo": "http://purl.org/eis/vocab/dqm#VocabularyUsageIndication",
+            "comment": "This metric checks the number of valid vocabularies indicated by the voID metadata against the number of different vocabularies used.",
+            "label": "Vocabulary Usage Indication"
+        },
+        {
+            "@id": "_:b3",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.consistency.EstimatedUsageOfIncorrectDomainOrRangeDatatypes",
+            "referTo": "http://purl.org/eis/vocab/dqm#UsageOfIncorrectDomainOrRangeDatatypesMetric",
+            "comment": "This metric tests if a property's domain and range are of the same type as declared in the corresponding schema",
+            "label": "Usage Of Deprecated Classes Or Properties"
+        },
+        {
+            "@id": "_:b30",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#boolean",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.accessibility.licensing.MachineReadableLicense",
+            "referTo": "http://purl.org/eis/vocab/dqm#MachineReadableLicenseMetric",
+            "comment": "Verifies that the resource is annotated with a machine-readable indication of the license (e.g. a VoID description or dcterms:license property)",
+            "label": "Machine-readable License"
+        },
+        {
+            "@id": "_:b31",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.syntacticvalidity.CorrectLanguageTag",
+            "referTo": "http://purl.org/eis/vocab/dqm#CorrectLanguageTag",
+            "comment": "** TODO **",
+            "label": "Correct Language Tag"
+        },
+        {
+            "@id": "_:b32",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.representational.interpretability.UndefinedClassesAndProperties",
+            "referTo": "http://purl.org/eis/vocab/dqm#UndefinedClassesAndPropertiesMetric",
+            "comment": "Detects undefined classes and properties",
+            "label": "Undefined Classes and Properties"
+        },
+        {
+            "@id": "_:b33",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#integer",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.representational.versatility.DifferentSerialisationFormatsCount",
+            "referTo": "http://purl.org/eis/vocab/dqm#DifferentSerialisationsMetric",
+            "comment": "Detects if a dataset has more than one serialisation format",
+            "label": "Different Serialisation Formats"
+        },
+        {
+            "@id": "_:b34",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.representational.conciseness.ShortURIs",
+            "referTo": "http://purl.org/eis/vocab/dqm#ShortURIsMetric",
+            "comment": "Detects the use of short URIs (and the avoidance of query parameters), which suggests that information is compactly represented and favors readability",
+            "label": "Short URIs"
+        },
+        {
+            "@id": "_:b35",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.accessibility.performance.LowLatency",
+            "referTo": "http://purl.org/eis/vocab/dqm#LowLatencyMetric",
+            "comment": "Measures the delay between the submission of a request to the data source and the reception of the respective response (or the first part of it)",
+            "label": "Low Latency"
+        },
+        {
+            "@id": "_:b36",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.representational.interoperability.ReuseExistingTerms",
+            "referTo": "http://purl.org/eis/vocab/dqm#ReuseExistingTermsMetric",
+            "comment": "Provides a qualitative measure for detecting the overlap of terms used in a dataset with existing terms.",
+            "label": "Reuse of Existing Terms"
+        },
+        {
+            "@id": "_:b37",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.consistency.OntologyHijacking",
+            "referTo": "http://purl.org/eis/vocab/dqm#OntologyHijackingMetric",
+            "comment": "Detects the redefinition by third parties of external classes/properties such that reasoning over data using those external terms is affected",
+            "label": "Ontology Hijacking"
+        },
+        {
             "@id": "_:b4",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.accessibility.performance.HighThroughput",
+            "referTo": "http://purl.org/eis/vocab/dqm#HighThroughputMetric",
+            "comment": "Measures the number of answered HTTP requests responsed by the source of the dataset, per second",
+            "label": "High Throughput"
+        },
+        {
+            "@id": "_:b5",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.intrinsic.conciseness.ExtensionalConciseness",
+            "referTo": "http://purl.org/eis/vocab/dqm#ExtensionalConcisenessMetric",
+            "comment": "Provides a measure of the redundancy of the dataset at the data level, computed as the ratio of the Number of Unique Subjects to the Total Number of Subjects",
+            "label": "Extensional Conciseness"
+        },
+        {
+            "@id": "_:b6",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.accessibility.availability.Dereferenceability",
+            "referTo": "http://purl.org/eis/vocab/dqm#DereferenceabilityMetric",
+            "comment": "Determines whether requesting a resource, identified by a URI, results in an error code being returned (e.g. 4xx: client error or 5xx: server error), or in a broken link",
+            "label": "Dereferenceability"
+        },
+        {
+            "@id": "_:b7",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.accessibility.availability.EstimatedMisreportedContentTypeByStratified",
+            "referTo": "http://purl.org/eis/vocab/dqm#MisreportedContentTypesMetric",
+            "comment": "Checks whether the content is suitable for consumption and if such content should be accessed",
+            "label": "Misreported Content Types (Estimated)"
+        },
+        {
+            "@id": "_:b8",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.accessibility.availability.EstimatedDereferenceability",
+            "referTo": "http://purl.org/eis/vocab/dqm#DereferenceabilityMetric",
+            "comment": "Determines whether requesting a resource, identified by a URI, results in an error code being returned (e.g. 4xx: client error or 5xx: server error), or in a broken link",
+            "label": "Dereferenceability (Estimated)"
+        },
+        {
+            "@id": "_:b9",
+            "expectedDataType": "http://www.w3.org/2001/XMLSchema#double",
+            "javaPackageName": "io.github.luzzu.linkeddata.qualitymetrics.accessibility.availability.EstimatedDereferenceabilityByStratified",
+            "referTo": "http://purl.org/eis/vocab/dqm#DereferenceabilityMetric",
+            "comment": "Determines whether requesting a resource, identified by a URI, results in an error code being returned (e.g. 4xx: client error or 5xx: server error), or in a broken link",
+            "label": "Dereferenceability (Estimated using Strata) - Recommended"
+        }
+    ],
+    "@context": {
+        "comment": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#comment"
+        },
+        "expectedDataType": {
+            "@id": "http://purl.org/eis/vocab/daq#expectedDataType",
+            "@type": "@id"
+        },
+        "referTo": {
+            "@id": "http://purl.org/eis/vocab/lmi#referTo",
+            "@type": "@id"
+        },
+        "label": {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#label"
+        },
+        "javaPackageName": {
+            "@id": "http://purl.org/eis/vocab/lmi#javaPackageName"
+        }
+    }
+}
 ```
 ---
 
